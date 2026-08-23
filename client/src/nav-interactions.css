@@ -1,0 +1,93 @@
+.home-tab {
+  background-color: transparent;
+  color: #fff;
+  position: relative;
+  transition: color 220ms ease;
+}
+
+.home-tab:hover,
+.home-tab:active,
+.home-tab:focus-visible,
+.home-tab.active {
+  background-color: transparent;
+  color: #8ed8ff;
+}
+
+.home-tab::after,
+.nav-item::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 8px;
+  height: 2px;
+  border-radius: 2px;
+  background-color: #8ed8ff;
+  transform: scaleX(0);
+  transition: transform 220ms ease;
+}
+
+.home-tab:hover::after,
+.home-tab:active::after,
+.home-tab:focus-visible::after,
+.home-tab.active::after {
+  transform: scaleX(1);
+}
+
+.nav-item {
+  border-radius: 6px;
+  position: relative;
+  transition: color 220ms ease;
+}
+
+.main-nav .nav-item svg {
+  display: none;
+}
+
+.nav-item:hover,
+.nav-item:active,
+.nav-item:focus-visible,
+.nav-item.active {
+  background-color: transparent;
+  color: #8ed8ff;
+}
+
+.nav-item:hover::after,
+.nav-item:active::after,
+.nav-item:focus-visible::after,
+.nav-item.active::after {
+  transform: scaleX(1);
+}
+
+body {
+  font-size: 17px;
+}
+
+.utility-bar {
+  height: 82px;
+}
+
+.main-nav {
+  height: 44px;
+}
+
+.page-shell,
+.registration-shell,
+.payments-shell,
+.portal-shell {
+  padding-top: 12px;
+  padding-bottom: 28px;
+}
+
+.gst-app p,
+.gst-app button,
+.gst-app a,
+.gst-app li,
+.gst-app td,
+.gst-app th,
+.gst-app h1,
+.gst-app h2,
+.gst-app h3,
+.gst-app h4 {
+  font-size: calc(100% + 1px);
+}
