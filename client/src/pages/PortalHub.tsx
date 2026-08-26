@@ -58,6 +58,23 @@ export default function PortalHub(){const config=routeConfig[getKey()]; const [_
 const handleCardClick = (title) => {
   if (title === "Registration") setLocation("/services/quicklinks/registration");
   else if (title === "Payments") setLocation("/services/quicklinks/payments");
+  else if (title === "Track Application Status") setLocation("/services/arnstatus");
+  else if (title === "Search e-invoice / IRN") setLocation("/services/searchIRN");
+  else if (title === "User Services") setLocation("/services/quicklinks/userservices");
+  else if (title === "GST Acts") setLocation("/services/gstlaw/acts");
+  else if (title === "GST Rules") setLocation("/services/gstlaw/rules");
+  else if (title === "Notifications") setLocation("/services/gstlaw/notifications");
+  else if (title === "Circulars") setLocation("/services/gstlaw/circulars");
+  else if (title === "Forms") setLocation("/services/downloads/forms");
+  else if (title === "Offline Utilities") setLocation("/services/downloads/offline_utilities");
+  else if (title === "User Manuals") setLocation("/services/downloads/user_manuals");
+  else if (title === "System Requirements") setLocation("/services/downloads/system_requirements");
+  else if (title === "GST Knowledge Portal") setLocation("/services/help/knowledge");
+  else if (title === "GST Media") setLocation("/services/help/media");
+  else if (title === "Grievance Nodal Officers") setLocation("/services/help/grievance");
+  else if (title === "Advisories") setLocation("/services/news/advisories");
+  else if (title === "News Releases") setLocation("/services/news/news");
+  else if (title === "Due Date Updates") setLocation("/services/news/duedates");
   else setLocation("/404");
 };
  return <div className="gst-app portal-page"><header className="site-header"><div className="utility-bar"><div className="brand-lockup" onClick={() => setLocation("/")} style={{ cursor: "pointer" }}><div className="civic-mark"><ShieldCheck size={22} strokeWidth={2.5}/></div><div><div className="brand-name">Goods and Services Tax</div><div className="brand-subtitle">Government of India, States and Union Territories</div></div></div><div className="utility-actions"><span>Skip to Main Content</span><span>|</span><span>A+</span><span>A</span><span>A-</span><span>|</span><span className="contrast">◐</span><button className="register" onClick={() => setLocation("/services/quicklinks/registration")}><UserRound size={14}/> Register</button><button className="login" onClick={() => setLocation("/services/quicklinks/registration")}><LockKeyhole size={13}/> Login</button></div></div><nav className="main-nav"><button className="home-tab" onClick={() => setLocation("/")}><HomeIcon size={15}/> Home</button>{[

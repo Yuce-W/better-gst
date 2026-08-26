@@ -1,49 +1,57 @@
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { AlertCircle, Home } from "lucide-react";
+import { ShieldCheck, Info, ArrowLeft, Home as HomeIcon } from "lucide-react";
 import { useLocation } from "wouter";
 
 export default function NotFound() {
   const [, setLocation] = useLocation();
 
-  const handleGoHome = () => {
-    setLocation("/");
-  };
-
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-br from-slate-50 to-slate-100">
-      <Card className="w-full max-w-lg mx-4 shadow-lg border-0 bg-white/80 backdrop-blur-sm">
-        <CardContent className="pt-8 pb-8 text-center">
-          <div className="flex justify-center mb-6">
-            <div className="relative">
-              <div className="absolute inset-0 bg-red-100 rounded-full animate-pulse" />
-              <AlertCircle className="relative h-16 w-16 text-red-500" />
+    <div className="gst-app portal-page" style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
+      <header className="site-header">
+        <div className="utility-bar">
+          <div className="brand-lockup" onClick={() => setLocation("/")} style={{ cursor: "pointer" }}>
+            <div className="civic-mark"><ShieldCheck size={22} strokeWidth={2.5}/></div>
+            <div>
+              <div className="brand-name">Goods and Services Tax</div>
+              <div className="brand-subtitle">Government of India, States and Union Territories</div>
             </div>
           </div>
+        </div>
+      </header>
 
-          <h1 className="text-4xl font-bold text-slate-900 mb-2">404</h1>
-
-          <h2 className="text-xl font-semibold text-slate-700 mb-4">
-            Page Not Found
-          </h2>
-
-          <p className="text-slate-600 mb-8 leading-relaxed">
-            Sorry, the page you are looking for doesn't exist.
-            <br />
-            It may have been moved or deleted.
-          </p>
-
-          <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Button
-              onClick={handleGoHome}
-              className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-lg transition-all duration-200 shadow-md hover:shadow-lg"
-            >
-              <Home className="w-4 h-4 mr-2" />
-              Go Home
-            </Button>
+      <main className="portal-shell" style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", padding: "60px 20px" }}>
+        <div style={{ maxWidth: "600px", width: "100%", background: "#fff", border: "1px solid #e5edf7", borderRadius: "12px", padding: "40px", boxShadow: "0 8px 30px rgba(50, 87, 123, 0.08)", textAlign: "center" }}>
+          <div style={{ width: "64px", height: "64px", background: "#f0f7ff", borderRadius: "50%", color: "#0864d8", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 24px" }}>
+            <Info size={32} />
           </div>
-        </CardContent>
-      </Card>
+          <h1 style={{ fontSize: "24px", color: "#0b2e68", marginBottom: "12px", fontWeight: 800 }}>Prototype Simulation</h1>
+          <p style={{ fontSize: "16px", color: "#4b6381", lineHeight: 1.6, marginBottom: "32px" }}>
+            This action is part of a complex backend flow (e.g. Identity Verification, Payment Gateway, or Application Processing) which has been mocked for this hackathon demonstration. 
+            <br /><br />
+            In the full production environment, this would securely connect to the GST Network infrastructure.
+          </p>
+          <div style={{ display: "flex", gap: "16px", justifyContent: "center" }}>
+            <button 
+              onClick={() => window.history.back()}
+              style={{ background: "#f4f7fb", color: "#183e79", padding: "12px 24px", borderRadius: "6px", fontWeight: 700, display: "flex", alignItems: "center", gap: "8px", border: "1px solid #dce8f5" }}
+            >
+              <ArrowLeft size={16} /> Go Back
+            </button>
+            <button 
+              onClick={() => setLocation("/")}
+              style={{ background: "#0864d8", color: "#fff", padding: "12px 24px", borderRadius: "6px", fontWeight: 700, display: "flex", alignItems: "center", gap: "8px", border: "none", boxShadow: "0 3px 8px rgba(8, 100, 216, 0.25)" }}
+            >
+              <HomeIcon size={16} /> Return to Home
+            </button>
+          </div>
+        </div>
+      </main>
+
+      <footer className="site-footer">
+        <div className="footer-bar" style={{ padding: "16px 10.5%" }}>
+          <span>© 2026 Goods and Services Tax Network. All Rights Reserved.</span>
+          <span>Prototype Mode</span>
+        </div>
+      </footer>
     </div>
   );
 }

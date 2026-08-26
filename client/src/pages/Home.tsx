@@ -115,32 +115,118 @@ export default function Home() {
           <div className="hex-cluster">{heroImages.map((src, i) => <div className={`hex-photo hex-${i + 1}`} key={src}><img src={src} alt="" /></div>)}<div className="hex-center"><BarChartIcon /><span>Seamless<br />Tax Experience</span></div></div>
         </section>
 
-        <div className="top-grid">
-          <Panel title="News and Updates" icon={<BellRing size={17} />} action="View All" actionUrl="/services/advisory/advisoryandreleases">
-            <div className="news-list">{news.map((item) => <div className="news-row" key={item.day + item.title}><div className="date-chip"><strong>{item.month}</strong><b>{item.day}</b></div><p>{item.title}</p><span className={`tag tag-${item.tag.replace(/\W/g, '').toLowerCase()}`}>{item.tag}</span></div>)}</div><button className="below-action" onClick={() => setLocation("/services/advisory/advisoryandreleases")}>View All Updates <ArrowRight size={14} /></button>
-          </Panel>
-          <Panel title="Popular Help Topics" icon={<CircleHelp size={18} />} action="View All">
-            <div className="help-list">{['How do I register with GST?', 'How do I apply for refund?', 'How do I file returns?', 'How can I use Returns Offline Tool?', 'How do I file an appeal?', 'How do I file intimation about voluntary payment?'].map((x) => <button key={x} onClick={() => setLocation('/services/HelpandTaxpayer/HelpandTaxpayerfacilities')}>{x}<ChevronRight size={14} /></button>)}</div><div className="contact-strip"><div><Headphones size={18} /><span>Help Desk Number:<b>1800-103-4786</b></span></div><div onClick={() => setLocation("/contact")} style={{ cursor: "pointer" }}><MessageCircleMore size={18} /><span>Log/Track Your Issues here<b>Grievance Redressal ↗</b></span></div></div>
-          </Panel>
-          <Panel title="Quick Links" icon={<Link2 size={17} />}>
-            <div className="quick-links">{[
-      ['New Registration', '/services/quicklinks/registration'], 
-      ['Track Application Status', '/services/trackstatus'], 
-      ['PTC/Non-PTC Transition', '/services/quicklinks/services'], 
-      ['Know Your GSTIN', '/services/quicklinks/services'], 
-      ['Verify Taxpayer Details', '/services/searchIRN'], 
-      ['e-Invoice Login', '/services/quicklinks/services']
-    ].map(([x, path]) => <button key={x} onClick={() => setLocation(path)}><FileCheck2 size={14} />{x}<ChevronRight size={14} /></button>)}</div><button className="all-links" onClick={() => setLocation("/services/quicklinks/services")}>All Quick Links <ExternalLink size={14} /></button>
-          </Panel>
-        </div>
+        
+        <div className="home-content-grid">
+          <div className="home-col-left">
+            
+            {/* News and Updates */}
+            <div className="home-section">
+              <div className="home-section-header">
+                <h2>News and Updates</h2>
+                <button onClick={() => setLocation("/services/advisory/advisoryandreleases")}>VIEW ALL</button>
+              </div>
+              <div className="official-news-list">
+                {news.map((item, i) => (
+                  <div className="official-news-item" key={i}>
+                    <div>
+                      <h3 onClick={() => setLocation("/services/advisory/advisoryandreleases")} style={{cursor: "pointer"}}>{item.title}</h3>
+                      <p>{item.month} {item.day}st, 2026</p>
+                    </div>
+                    <span className="official-tag">{item.tag}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
 
-        <div className="bottom-grid">
-          <Panel title="Upcoming Due Dates" icon={<CalendarDays size={17} />} action="Download PDF" actionUrl="/services/downloads" className="due-panel">
-            <div className="due-table-wrap"><table className="due-table"><thead><tr><th colSpan={1}>Monthly</th><th colSpan={1}>Quarterly</th><th colSpan={2}>Other Due Dates</th></tr></thead><tbody>{dueRows.map((row, ri) => <tr key={ri}>{row.map(([name, date], ci) => <td key={name}><span>{name}</span><strong>{date}</strong>{((ri === 0 && ci < 2) || (ri === 1 && ci < 2) || (ri === 2 && ci === 0)) && <small>ⓘ</small>}</td>)}</tr>)}</tbody></table></div><button className="below-action due-action" onClick={() => setLocation("/services/advisory/advisoryandreleases")}>View All Due Dates <ArrowRight size={14} /></button>
-          </Panel>
-          <Panel title="GST Media" icon={<Video size={17} />} action="View All" actionUrl="/services/advisory/advisoryandreleases"><div className="media-list">{[['#0878d1', 'Know more about Map-based Geocoding in the Registration process. Watch the video.', '4:35'], ['#4a9e3f', 'How to validate Digital Signature affixed to the downloaded document from the GST Portal?', '3:12'], ['#8438c2', 'How to utilise Cash/ITC for payment of demand? Watch video.', '2:45'], ['#d15c08', 'Step-by-step guide to filing GSTR-1 returns accurately and on time.', '5:10']].map(([color, title, time], i) => <div className="media-row" key={title} onClick={() => setLocation("/services/advisory/advisoryandreleases")} style={{ cursor: "pointer" }}><div className="media-thumb" style={{ background: color }}><Play size={23} fill="white" /><b>{time}</b></div><div><strong>{title}</strong><small>Uploaded on {i === 0 ? 'Mar 14, 2024' : i === 1 ? 'Feb 27, 2024' : i === 2 ? 'Feb 16, 2024' : 'Jan 05, 2024'}</small></div></div>)}</div></Panel>
+            {/* Upcoming Due Dates */}
+            <div className="home-section" style={{ marginTop: "40px" }}>
+              <div className="home-section-header">
+                <h2>Upcoming Due Dates</h2>
+                <button onClick={() => setLocation("/services/downloads")}>DOWNLOAD PDF</button>
+              </div>
+              <div className="due-table-wrap" style={{ padding: 0 }}>
+                <table className="due-table">
+                  <thead>
+                    <tr>
+                      <th colSpan={1}>Monthly</th>
+                      <th colSpan={1}>Quarterly</th>
+                      <th colSpan={2}>Other Due Dates</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {dueRows.map((row, ri) => (
+                      <tr key={ri}>
+                        {row.map(([name, date], ci) => (
+                          <td key={name}>
+                            <span>{name}</span>
+                            <strong>{date}</strong>
+                            {((ri === 0 && ci < 2) || (ri === 1 && ci < 2) || (ri === 2 && ci === 0)) && <small>ⓘ</small>}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+          </div>
+
+          <div className="home-col-right">
+            
+            {/* Popular Help Topics */}
+            <div className="home-section">
+              <div className="home-section-header">
+                <h2>Popular Help Topics</h2>
+              </div>
+              <div className="official-help-panel">
+                <div className="official-help-list">
+                  {['How do I register with GST?', 'How do I apply for refund?', 'How do I file returns?', 'How can I use Returns Offline Tool?', 'How do I file an appeal?', 'How do I file intimation about voluntary payment?'].map((topic) => (
+                    <button key={topic} onClick={() => setLocation('/services/HelpandTaxpayer/HelpandTaxpayerfacilities')}>
+                      {topic}
+                      <ChevronRight size={16} />
+                    </button>
+                  ))}
+                </div>
+                <div className="official-contact-strip">
+                  <div>
+                    <span>Help Desk Number:</span>
+                    <strong>1800-103-4786</strong>
+                  </div>
+                  <div style={{ borderLeft: "1px solid #dce8f5", paddingLeft: "20px" }}>
+                    <span>Log/Track Your Issues here</span>
+                    <strong onClick={() => setLocation("/contact")} style={{ cursor: "pointer", color: "#0864d8", display: "flex", alignItems: "center", gap: "4px" }}>
+                      Grievance Redressal <ExternalLink size={14} />
+                    </strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* GST Media */}
+            <div className="home-section" style={{ marginTop: "40px" }}>
+              <div className="home-section-header">
+                <h2>GST Media</h2>
+                <button onClick={() => setLocation("/services/help/media")} style={{ display: "flex", alignItems: "center", gap: "4px" }}>VIEW ALL <ExternalLink size={14} /></button>
+              </div>
+              <div className="official-media-list">
+                {[
+                  ['Know more about Map-based Geocoding in the Registration process. Watch the video.', 'Mar 1st, 2024'], 
+                  ['How to validate Digital Signature affixed to the downloaded document from the GST Portal?', 'Feb 27th, 2024'], 
+                  ['How to utilise Cash/ITC for payment of demand? Watch video...', 'Feb 16th, 2024']
+                ].map(([title, date], i) => (
+                  <div className="official-media-item" key={i} onClick={() => setLocation("/services/help/media")}>
+                    <h3>{title}</h3>
+                    <p>Uploaded On: {date}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+          </div>
         </div>
       </main>
+
 
       <footer className="site-footer"><div className="footer-grid">{[['About GST', 'GST Council Structure', 'GST History'], ['Website Policies', 'Website Policy', 'Terms and Conditions', 'Hyperlink Policy', 'Disclaimer'], ['Related Sites', 'Central Board of Indirect Taxes and Customs', 'State Tax Websites', 'National Portal'], ['Help and Taxpayer Facilities', 'System Requirements', 'GST Knowledge Portal', 'GST Media', 'Site Map', 'Grievance Nodal Officers', 'Free Accounting and Billing Services', 'GST Suvidha Providers'], ['Contact Us', 'Help Desk Number:', '1800-103-4786', 'Log/Track Your Issues', 'Grievance Redressal Portal for GST'], ['Stay Connected', 'social']].map(([heading, ...items]) => <div className="footer-col" key={heading}><h3>{heading}</h3>{items.map((item) => item === 'social' ? <div className="socials" key={item}><X size={17} /><Youtube size={17} /><Linkedin size={17} /><Instagram size={17} /></div> : <span key={item} onClick={() => setLocation(item.includes("Policy") ? "/policies/website" : item.includes("Disclaimer") ? "/policies/disclaimer" : "/services/quicklinks/services")} style={{ cursor: "pointer" }}>{item}</span>)}</div>)}</div><div className="footer-bar"><span>© 2026 Goods and Services Tax Network. All Rights Reserved.</span><span>Site Last Updated on Aug 11, 2026</span></div></footer><button className="back-top" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>↑</button>
     </div>
