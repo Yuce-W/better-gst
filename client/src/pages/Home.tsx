@@ -31,6 +31,8 @@ import {
   Instagram,
 } from "lucide-react";
 import { Link } from "wouter";
+import gstLogo from "../../../better-gst/logo.png";
+import { useTheme } from "../contexts/ThemeContext";
 
 const heroImages = [
   "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=500&q=80",
@@ -83,21 +85,25 @@ function Panel({ title, icon, action, actionUrl, children, className = "" }: { t
 
 export default function Home() {
   const [_, setLocation] = useLocation();
+  const { theme, toggleTheme } = useTheme();
   return (
     <div className="gst-app">
       <header className="site-header">
         <div className="utility-bar">
           <div className="brand-lockup" onClick={() => setLocation("/")} style={{ cursor: "pointer" }}>
-            <div className="civic-mark"><ShieldCheck size={22} strokeWidth={2.5} /></div>
+            <div className="civic-mark"><img src={gstLogo} alt="Goods and Services Tax logo" /></div>
             <div><div className="brand-name">Goods and Services Tax</div><div className="brand-subtitle">Government of India, States and Union Territories</div></div>
           </div>
-          <div className="utility-actions"><span>Skip to Main Content</span><span>|</span><span>A+</span><span>A</span><span>A-</span><span>|</span><span className="contrast">◐</span><button className="register" onClick={() => setLocation("/services/quicklinks/registration")}><UserRound size={14} /> Register</button><button className="login" onClick={() => setLocation("/services/quicklinks/registration")}><LockKeyhole size={13} /> Login</button></div>
+          <div className="utility-actions"><span>Skip to Main Content</span><span>|</span><span>A+</span><span>A</span><span>A-</span><span>|</span><button className="contrast" type="button" onClick={toggleTheme} aria-label={`Turn ${theme === "dark" ? "light" : "dark"} mode on`} aria-pressed={theme === "dark"}>◐</button><button className="register" onClick={() => setLocation("/services/quicklinks/registration")}><UserRound size={14} /> Register</button><button className="login" onClick={() => setLocation("/services/quicklinks/registration")}><LockKeyhole size={13} /> Login</button></div>
         </div>
         <nav className="main-nav">
           <Link href="/" className="home-tab active"><Globe2 size={15} /> Home</Link>
           <Link href="/services/quicklinks/services" className="nav-item">Services</Link><Link href="/services/gstlaw/gstlawlist" className="nav-item">GST Law</Link><Link href="/services/downloads" className="nav-item">Downloads</Link><Link href="/services/searchIRN" className="nav-item">Search Taxpayer</Link>
           <Link href="/services/HelpandTaxpayer/HelpandTaxpayerfacilities" className="nav-item">▧&nbsp; Help and Taxpayer Facilities</Link><Link href="/services/searchIRN" className="nav-item">e-Invoice</Link><Link href="/services/advisory/advisoryandreleases" className="nav-item">News and Updates</Link>
-          <div className="nav-search"><span>Search...</span><Search size={16} /></div>
+          <label className="nav-search">
+            <input type="search" placeholder="Search..." aria-label="Search" />
+            <Search size={16} aria-hidden="true" />
+          </label>
         </nav>
       </header>
 

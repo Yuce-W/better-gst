@@ -211,8 +211,217 @@
   margin: 0;
 }
 
+.nav-search input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #183765;
+  font: inherit;
+}
+.nav-search input::placeholder {
+  color: #9aa9bf;
+}
+
 @media(max-width: 900px) {
   .home-content-grid {
     grid-template-columns: 1fr;
   }
+}
+
+.dark body,
+.dark .gst-app {
+  color: #e8eef7;
+  background: #101923;
+}
+
+.dark .site-header,
+.dark .portal-content,
+.dark .payments-content,
+.dark .registration-content,
+.dark .home-section,
+.dark .official-help-panel,
+.dark .official-media-item,
+.dark .panel,
+.dark .utility-bar {
+  background: #182431;
+  color: #e8eef7;
+  border-color: #33465b;
+}
+
+.dark .brand-name,
+.dark .brand-subtitle,
+.dark .utility-actions,
+.dark .home-section-header h2,
+.dark .home-section-header button,
+.dark .official-news-item h3,
+.dark .official-media-item h3,
+.dark .official-contact-strip strong,
+.dark .official-help-list button,
+.dark .section-intro h2,
+.dark .section-intro p,
+.dark .portal-content h1,
+.dark .portal-content h2,
+.dark .portal-content h3,
+.dark .payments-content h1,
+.dark .payments-content h2,
+.dark .payments-content h3,
+.dark .registration-content h1,
+.dark .registration-content h2,
+.dark .registration-content h3 {
+  color: #e8eef7 !important;
+}
+
+.dark .hero,
+.dark .portal-hero,
+.dark .payments-hero,
+.dark .registration-hero {
+  background: linear-gradient(110deg, #1a3045 0%, #182431 57%, #203b52 100%);
+  border-color: #3b536a;
+}
+
+.dark .land-alerts {
+  background: #3b291d;
+  border-color: #70502f;
+  color: #ffd8a8;
+}
+
+.dark .official-news-item:nth-child(even),
+.dark .official-media-item:nth-child(even),
+.dark .official-help-list button:hover {
+  background: #213142;
+}
+
+.dark .official-news-list,
+.dark .official-help-panel,
+.dark .due-table-wrap {
+  border-color: #49647f;
+  background: #182431;
+}
+
+.dark .official-news-item,
+.dark .official-news-item:nth-child(even) {
+  background: #182431;
+}
+
+.dark .official-news-item:nth-child(even) {
+  background: #213142;
+}
+
+.dark .official-news-item h3 {
+  color: #edf4fc !important;
+}
+
+.dark .official-help-list button {
+  background: #182431;
+  border-color: #33465b;
+  color: #edf4fc !important;
+}
+
+.dark .official-help-list button:hover {
+  background: #2a4055;
+}
+
+.dark .official-help-list button svg {
+  color: #a9c8e5;
+}
+
+.dark .official-contact-strip {
+  background: #1e2e3e;
+}
+
+.dark .official-tag {
+  background: #30465d;
+  border-color: #58718b;
+  color: #e3edf8;
+}
+
+.dark .official-news-item,
+.dark .official-media-item,
+.dark .official-contact-strip,
+.dark .due-table th,
+.dark .due-table td {
+  border-color: #33465b;
+}
+
+.dark .due-table {
+  color: #dce7f4;
+  background: #182431;
+}
+
+.dark .due-table th {
+  background: #22364a;
+  color: #f0f5fb;
+}
+
+.dark .due-table td strong,
+.dark .official-news-item p,
+.dark .official-media-item p,
+.dark .official-contact-strip span {
+  color: #b9c8d9;
+}
+
+.dark .due-table td {
+  background: #182431;
+  color: #dce7f4;
+}
+
+.dark .due-table tr:nth-child(even) td {
+  background: #213142;
+}
+
+.dark .due-table td span,
+.dark .due-table td strong {
+  color: #e8eef7;
+}
+
+.dark .due-table td small {
+  color: #91c4f8;
+}
+
+.dark .civic-mark {
+  border-color: #33465b;
+}
+
+.dark .register {
+  color: #dceaff;
+  border-color: #49647f;
+}
+
+.dark .nav-search,
+.dark .nav-search input {
+  background: #243548;
+  color: #dce7f4;
+}
+
+.dark .nav-search input::placeholder {
+  color: #9eb0c4;
+}
+
+.dark .portal-card,
+.dark .payment-card,
+.dark .registration-card {
+  background: #1c2b3a;
+  border-color: #3b536a;
+  color: #e8eef7;
+}
+
+.dark .site-footer {
+  background: #0c141d;
+  color: #d5e0ed;
+}
+
+.civic-mark img {
+  width: 36px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.civic-mark {
+  background: url("../../better-gst/logo.png") center / 24px 28px no-repeat;
+}
+
+.civic-mark > svg {
+  display: none;
 }
