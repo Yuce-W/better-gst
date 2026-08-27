@@ -31,7 +31,6 @@ import {
   Instagram,
 } from "lucide-react";
 import { Link } from "wouter";
-import gstLogo from "../../../better-gst/logo.png";
 import { useTheme } from "../contexts/ThemeContext";
 
 const heroImages = [
@@ -91,7 +90,7 @@ export default function Home() {
       <header className="site-header">
         <div className="utility-bar">
           <div className="brand-lockup" onClick={() => setLocation("/")} style={{ cursor: "pointer" }}>
-            <div className="civic-mark"><img src={gstLogo} alt="Goods and Services Tax logo" /></div>
+            <div className="civic-mark"><img src="/logo.png" alt="Emblem" /></div>
             <div><div className="brand-name">Goods and Services Tax</div><div className="brand-subtitle">Government of India, States and Union Territories</div></div>
           </div>
           <div className="utility-actions"><span>Skip to Main Content</span><span>|</span><span>A+</span><span>A</span><span>A-</span><span>|</span><button className="contrast" type="button" onClick={toggleTheme} aria-label={`Turn ${theme === "dark" ? "light" : "dark"} mode on`} aria-pressed={theme === "dark"}>◐</button><button className="register" onClick={() => setLocation("/services/quicklinks/registration")}><UserRound size={14} /> Register</button><button className="login" onClick={() => setLocation("/services/quicklinks/registration")}><LockKeyhole size={13} /> Login</button></div>

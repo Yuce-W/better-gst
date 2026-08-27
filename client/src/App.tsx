@@ -6,6 +6,8 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 import Registration from "./pages/Registration";
+import ClarificationForm from "./pages/ClarificationForm";
+import GSKSelectionForm from "./pages/GSKSelectionForm";
 import TrackStatusForm from "./pages/TrackStatusForm";
 import CreateChallanForm from "./pages/CreateChallanForm";
 import TrackPaymentForm from "./pages/TrackPaymentForm";
@@ -25,6 +27,8 @@ function Router() {
       <Route path={"/"} component={Home} />
       <Route path={"/services/quicklinks/registration"} component={Registration} />
       <Route path={"/services/arnstatus"} component={TrackStatusForm} />
+      <Route path={"/services/clarification"} component={ClarificationForm} />
+      <Route path={"/services/gsk-selection"} component={GSKSelectionForm} />
       <Route path={"/services/quicklinks/payments/create"} component={CreateChallanForm} />
       <Route path={"/services/quicklinks/payments/track"} component={TrackPaymentForm} />
       <Route path={"/services/searchIRN"} component={SearchIRNForm} />

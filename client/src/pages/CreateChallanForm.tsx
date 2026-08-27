@@ -1,6 +1,5 @@
 import { ArrowRight, ShieldCheck, Home as HomeIcon, ChevronRight, LockKeyhole, UserRound } from "lucide-react";
 import { useLocation } from "wouter";
-import gstLogo from "../../../better-gst/logo.png";
 
 export default function GeneratedForm() {
   const [, setLocation] = useLocation();
@@ -11,7 +10,7 @@ export default function GeneratedForm() {
       <header className="site-header">
         <div className="utility-bar">
           <div className="brand-lockup" onClick={() => setLocation("/")} style={{ cursor: "pointer" }}>
-            <div className="civic-mark"><img src={gstLogo} alt="Goods and Services Tax logo" /></div>
+            <div className="civic-mark"><img src="/logo.png" alt="Emblem" /></div>
             <div><div className="brand-name">Goods and Services Tax</div><div className="brand-subtitle">Government of India, States and Union Territories</div></div>
           </div>
           <div className="utility-actions">

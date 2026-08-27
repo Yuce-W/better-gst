@@ -1,6 +1,5 @@
 import { ShieldCheck, Home as HomeIcon, ChevronRight, LockKeyhole, UserRound, Search, Calendar, Bell, Info } from "lucide-react";
 import { useLocation, useRoute } from "wouter";
-import gstLogo from "../../../better-gst/logo.png";
 
 export default function NewsViewer() {
   const [, setLocation] = useLocation();
@@ -36,7 +35,7 @@ export default function NewsViewer() {
       <header className="site-header">
         <div className="utility-bar">
           <div className="brand-lockup" onClick={() => setLocation("/")} style={{ cursor: "pointer" }}>
-            <div className="civic-mark"><img src={gstLogo} alt="Goods and Services Tax logo" /></div>
+            <div className="civic-mark"><img src="/logo.png" alt="Emblem" /></div>
             <div><div className="brand-name">Goods and Services Tax</div><div className="brand-subtitle">Government of India, States and Union Territories</div></div>
           </div>
           <div className="utility-actions">
