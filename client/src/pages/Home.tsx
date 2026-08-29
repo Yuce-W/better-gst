@@ -3,17 +3,20 @@
  * Preserve the deep-blue portal chrome, pale-blue content bands, compact card rhythm,
  * and the localized table treatment for Upcoming Due Dates.
  */
+import { useState } from "react";
 import { useLocation } from "wouter";
 import {
   ArrowRight,
   Bell, BellRing,
   BookOpenCheck,
   CalendarDays,
+  CalendarClock,
   ChevronLeft,
   ChevronRight,
   ChevronDown,
   CircleHelp,
   ExternalLink,
+  FileWarning,
   FileCheck2,
   Globe2,
   Headphones,
@@ -72,6 +75,47 @@ const dueRows = [
   ],
 ];
 
+function SmartDashboard({ setLocation }: { setLocation: (path: string) => void }) {
+  const [gstin, setGstin] = useState(() => localStorage.getItem("gstin") || "");
+
+  const saveGstin = () => {
+    const value = gstin.trim().toUpperCase();
+    setGstin(value);
+    if (value) localStorage.setItem("gstin", value);
+  };
+
+  return (
+    <section className="smart-dashboard" aria-labelledby="smart-dashboard-title">
+      <div className="smart-dashboard-heading">
+        <div>
+          <span className="eyebrow">MY GST WORKSPACE</span>
+          <h2 id="smart-dashboard-title">Your GST snapshot</h2>
+          <p>{gstin ? `Showing a demo view for ${gstin}.` : "Add your GSTIN to personalize this quick view."}</p>
+        </div>
+        <div className="dashboard-profile">
+          <label htmlFor="dashboard-gstin">GSTIN</label>
+          <div><input id="dashboard-gstin" value={gstin} onChange={(event) => setGstin(event.target.value.toUpperCase())} placeholder="Enter GSTIN" maxLength={15} /><button type="button" onClick={saveGstin}>Save</button></div>
+        </div>
+      </div>
+      <div className="dashboard-grid">
+        <button className="dashboard-card dashboard-card-warning" type="button" onClick={() => setLocation("/services/downloads") }>
+          <span className="dashboard-card-icon"><CalendarClock size={20} /></span><span className="dashboard-card-label">Next deadline</span><strong>GSTR-3B</strong><small>20 Aug 2026 · 21 days left</small><span className="dashboard-card-action">View deadlines <ArrowRight size={13} /></span>
+        </button>
+        <button className="dashboard-card dashboard-card-blue" type="button" onClick={() => setLocation("/services/quicklinks/services")}>
+          <span className="dashboard-card-icon"><FileCheck2 size={20} /></span><span className="dashboard-card-label">Pending returns</span><strong>2 returns</strong><small>GSTR-1 and GSTR-3B need attention</small><span className="dashboard-card-action">Open returns <ArrowRight size={13} /></span>
+        </button>
+        <button className="dashboard-card dashboard-card-red" type="button" onClick={() => setLocation("/services/help/grievance")}>
+          <span className="dashboard-card-icon"><FileWarning size={20} /></span><span className="dashboard-card-label">Notices</span><strong>1 notice</strong><small>Review your latest taxpayer communication</small><span className="dashboard-card-action">Review notices <ArrowRight size={13} /></span>
+        </button>
+        <button className="dashboard-card dashboard-card-green" type="button" onClick={() => setLocation("/services/quicklinks/payments")}>
+          <span className="dashboard-card-icon"><ShieldCheck size={20} /></span><span className="dashboard-card-label">Payments</span><strong>1 challan draft</strong><small>Continue your saved payment journey</small><span className="dashboard-card-action">Open payments <ArrowRight size={13} /></span>
+        </button>
+      </div>
+      <div className="dashboard-note"><span>Demo workspace</span><span>Connect after sign-in to view live taxpayer data.</span></div>
+    </section>
+  );
+}
+
 function Panel({ title, icon, action, actionUrl, children, className = "" }: { title: string; icon: React.ReactNode; action?: string; actionUrl?: string; children: React.ReactNode; className?: string }) {
   const [_, setLocation] = useLocation();
   return (
@@ -114,6 +158,8 @@ export default function Home() {
           <div className="hero-copy"><p className="eyebrow">GST NETWORK</p><h1>One Nation, One Tax<br /><em>Stronger Together</em></h1><p className="hero-text">A transparent, efficient and technology-driven GST ecosystem for a stronger India.</p><button className="primary-button" onClick={() => setLocation("/services/quicklinks/services")}>Explore Services <ArrowRight size={16} /></button></div>
           <div className="hex-cluster">{heroImages.map((src, i) => <div className={`hex-photo hex-${i + 1}`} key={src}><img src={src} alt="" /></div>)}<div className="hex-center"><BarChartIcon /><span>Seamless<br />Tax Experience</span></div></div>
         </section>
+
+        <SmartDashboard setLocation={setLocation} />
 
         
         <div className="home-content-grid">
