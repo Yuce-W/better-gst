@@ -1,5 +1,6 @@
 import { ShieldCheck, Info, ArrowLeft, Home as HomeIcon } from "lucide-react";
 import { useLocation } from "wouter";
+import PortalNav from "../components/PortalNav";
 
 export default function NotFound() {
   const [, setLocation] = useLocation();
@@ -16,6 +17,7 @@ export default function NotFound() {
             </div>
           </div>
         </div>
+        <PortalNav />
       </header>
 
       <main className="portal-shell" style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", padding: "60px 20px" }}>

@@ -1,6 +1,7 @@
 import { ArrowRight, ShieldCheck, Home as HomeIcon, ChevronRight, LockKeyhole, UserRound, Download, FileText, Search } from "lucide-react";
 import { useLocation, useRoute } from "wouter";
 import ThemeToggle from "../components/ThemeToggle";
+import PortalNav from "../components/PortalNav";
 
 export default function LawViewer() {
   const [, setLocation] = useLocation();
@@ -37,6 +38,7 @@ export default function LawViewer() {
             <button className="login" onClick={() => setLocation("/services/quicklinks/registration")}><LockKeyhole size={13}/> Login</button>
           </div>
         </div>
+        <PortalNav />
       </header>
 
       <main className="portal-shell">

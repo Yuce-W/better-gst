@@ -413,13 +413,34 @@
 }
 
 /* Page forms use inline light-theme colors; normalize them when dark mode is active. */
-.dark .gst-app [style*="color"] {
-  color: #e8eef7 !important;
+.dark .gst-app [style*="color: #0b2e68"],
+.dark .gst-app [style*="color: #0A2E69"],
+.dark .gst-app [style*="color: #0a2e69"],
+.dark .gst-app [style*="color: #153965"],
+.dark .gst-app [style*="color: #173f76"] {
+  color: #eaf3fc !important;
+}
+
+.dark .gst-app [style*="color: #21446f"],
+.dark .gst-app [style*="color: #214b78"],
+.dark .gst-app [style*="color: #183765"] {
+  color: #c4dcf2 !important;
+}
+
+.dark .gst-app [style*="color: #4e6581"],
+.dark .gst-app [style*="color: #6b7e96"],
+.dark .gst-app [style*="color: #64748b"],
+.dark .gst-app [style*="color: #475569"] {
+  color: #9fb5ca !important;
+}
+
+.dark .gst-app [style*="color: #1b6dc3"],
+.dark .gst-app [style*="color: #0864d8"] {
+  color: #70c4ff !important;
 }
 
 .dark .gst-app [style*="background"] {
   background-color: #1c2b3a !important;
-  color: #e8eef7 !important;
 }
 
 .dark .gst-app [style*="border"] {
@@ -517,6 +538,111 @@
 .dark .registration-shell input::placeholder,
 .dark .registration-shell textarea::placeholder {
   color: #b6c5d5 !important;
+}
+
+.dark .portal-shell p,
+.dark .payments-shell p,
+.dark .registration-shell p {
+  color: #b7cadc !important;
+}
+
+.dark .portal-shell .eyebrow,
+.dark .payments-shell .eyebrow,
+.dark .registration-shell .eyebrow {
+  color: #70c4ff !important;
+}
+
+.dark .portal-shell label,
+.dark .payments-shell label,
+.dark .registration-shell label {
+  color: #d3e3f2 !important;
+}
+
+.dark .portal-shell td,
+.dark .payments-shell td,
+.dark .registration-shell td {
+  color: #c4dcf2 !important;
+}
+
+.dark .portal-shell td strong,
+.dark .payments-shell td strong,
+.dark .registration-shell td strong {
+  color: #e5f1fc !important;
+}
+
+.dark .portal-shell small,
+.dark .payments-shell small,
+.dark .registration-shell small {
+  color: #9fb5ca !important;
+}
+
+.site-header,
+.utility-bar {
+  background: #eaf3fc;
+}
+
+.site-header {
+  box-shadow: 0 1px 8px #1e428125;
+}
+
+.brand-name {
+  color: #123a7a;
+}
+
+.brand-subtitle {
+  color: #426786;
+}
+
+.dark .site-header,
+.dark .utility-bar {
+  background: #142c41;
+  color: #e8eef7;
+}
+
+.dark .site-header {
+  box-shadow: 0 1px 8px #06131f80;
+}
+
+.dark .brand-name {
+  color: #eaf3fc !important;
+}
+
+.dark .brand-subtitle {
+  color: #a9c3d9 !important;
+}
+
+.dark .hero h1 {
+  color: #f0f6fd !important;
+  line-height: 1.24;
+  margin-bottom: 22px;
+}
+
+.dark .hero h1 em {
+  color: #79d1ff !important;
+}
+
+.dark .portal-hero h1,
+.dark .payments-hero h1,
+.dark .registration-hero h1 {
+  color: #edf5fc !important;
+}
+
+.dark .portal-hero p,
+.dark .payments-hero p,
+.dark .registration-hero p {
+  color: #bfd3e6 !important;
+}
+
+.dark .hero-copy .eyebrow {
+  color: #82cfff !important;
+  margin-bottom: 14px;
+}
+
+.dark .hero-text {
+  color: #c2d6e8 !important;
+  line-height: 1.7;
+  margin-top: 18px;
+  margin-bottom: 24px;
 }
 
 .civic-mark img {

@@ -1,6 +1,7 @@
 import { ArrowRight, ShieldCheck, Home as HomeIcon, ChevronRight, LockKeyhole, UserRound } from "lucide-react";
 import { useLocation } from "wouter";
 import ThemeToggle from "../components/ThemeToggle";
+import PortalNav from "../components/PortalNav";
 
 export default function TrackStatusForm() {
   const [, setLocation] = useLocation();
@@ -19,6 +20,7 @@ export default function TrackStatusForm() {
             <button className="login" onClick={() => setLocation("/services/quicklinks/registration")}><LockKeyhole size={13}/> Login</button>
           </div>
         </div>
+        <PortalNav />
       </header>
 
       <main className="portal-shell">

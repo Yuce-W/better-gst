@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ArrowRight, ArrowUpRight, CheckCircle2, ChevronRight, Landmark, Home as HomeIcon, LockKeyhole, UserRound } from "lucide-react";
 import { useLocation } from "wouter";
 import ThemeToggle from "../components/ThemeToggle";
+import PortalNav from "../components/PortalNav";
 import indiaStates from "../data/indiaStates.json";
 
 export default function GSKSelectionForm() {
@@ -37,6 +38,7 @@ export default function GSKSelectionForm() {
             <button className="login" onClick={() => setLocation("/services/quicklinks/registration")}><LockKeyhole size={13}/> Login</button>
           </div>
         </div>
+        <PortalNav />
       </header>
 
       <main className="portal-shell">

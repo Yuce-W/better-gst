@@ -1,6 +1,7 @@
 import { ArrowRight, Info, ShieldCheck, Home as HomeIcon, ChevronRight, LockKeyhole, UserRound } from "lucide-react";
 import { useLocation } from "wouter";
 import ThemeToggle from "../components/ThemeToggle";
+import PortalNav from "../components/PortalNav";
 import { useState } from "react";
 import statesData from "../data/indiaStates.json";
 
@@ -38,6 +39,7 @@ export default function NewRegistrationForm() {
             <button className="login" onClick={() => setLocation("/services/quicklinks/registration")}><LockKeyhole size={13}/> Login</button>
           </div>
         </div>
+        <PortalNav />
       </header>
 
       <main className="portal-shell">

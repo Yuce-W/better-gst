@@ -1,6 +1,7 @@
 import { ShieldCheck, Home as HomeIcon, ChevronRight, LockKeyhole, UserRound, Search, Book, PlayCircle, Users, ExternalLink } from "lucide-react";
 import { useLocation, useRoute } from "wouter";
 import ThemeToggle from "../components/ThemeToggle";
+import PortalNav from "../components/PortalNav";
 import indiaStates from "../data/indiaStates.json";
 import { useState } from "react";
 
@@ -61,6 +62,7 @@ export default function HelpViewer() {
             <button className="login" onClick={() => setLocation("/services/quicklinks/registration")}><LockKeyhole size={13}/> Login</button>
           </div>
         </div>
+        <PortalNav />
       </header>
 
       <main className="portal-shell">

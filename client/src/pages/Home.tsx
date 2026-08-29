@@ -111,7 +111,7 @@ export default function Home() {
           </div>
         </div>
         <section className="hero">
-          <div className="hero-copy"><p className="eyebrow">GST NETWORK</p><h1>One Nation, One Tax<br /><em>Stronger Together</em></h1><p className="hero-text">Building a transparent, efficient and technology-driven GST ecosystem for a stronger India.</p><button className="primary-button" onClick={() => setLocation("/services/quicklinks/services")}>Explore Services <ArrowRight size={16} /></button></div>
+          <div className="hero-copy"><p className="eyebrow">GST NETWORK</p><h1>One Nation, One Tax<br /><em>Stronger Together</em></h1><p className="hero-text">A transparent, efficient and technology-driven GST ecosystem for a stronger India.</p><button className="primary-button" onClick={() => setLocation("/services/quicklinks/services")}>Explore Services <ArrowRight size={16} /></button></div>
           <div className="hex-cluster">{heroImages.map((src, i) => <div className={`hex-photo hex-${i + 1}`} key={src}><img src={src} alt="" /></div>)}<div className="hex-center"><BarChartIcon /><span>Seamless<br />Tax Experience</span></div></div>
         </section>
 

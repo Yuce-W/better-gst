@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { CheckCircle2, ChevronRight, Home as HomeIcon, LockKeyhole, Save, ShieldCheck, UserRound } from "lucide-react";
 import { useLocation } from "wouter";
+import PortalNav from "../components/PortalNav";
 
 export default function SavedApplication() {
   const [, setLocation] = useLocation();
@@ -56,6 +57,7 @@ export default function SavedApplication() {
             <button className="login" onClick={() => setLocation("/login")}><LockKeyhole size={13}/> Login</button>
           </div>
         </div>
+        <PortalNav />
       </header>
 
       <main className="portal-shell">

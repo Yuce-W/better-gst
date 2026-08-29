@@ -1,6 +1,7 @@
 import { ShieldCheck, Home as HomeIcon, ChevronRight, LockKeyhole, UserRound, Search, Calendar, Bell, Info } from "lucide-react";
 import { useLocation, useRoute } from "wouter";
 import ThemeToggle from "../components/ThemeToggle";
+import PortalNav from "../components/PortalNav";
 
 export default function NewsViewer() {
   const [, setLocation] = useLocation();
@@ -45,6 +46,7 @@ export default function NewsViewer() {
             <button className="login" onClick={() => setLocation("/services/quicklinks/registration")}><LockKeyhole size={13}/> Login</button>
           </div>
         </div>
+        <PortalNav />
       </header>
 
       <main className="portal-shell">
