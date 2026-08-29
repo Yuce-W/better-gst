@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ArrowRight, ArrowUpRight, CheckCircle2, ChevronRight, FileCheck2, Home as HomeIcon, LockKeyhole, Search, ShieldCheck, UserRound } from "lucide-react";
 import { useLocation } from "wouter";
+import ThemeToggle from "../components/ThemeToggle";
 
 export default function SearchIRNForm() {
   const [, setLocation] = useLocation();
@@ -17,7 +18,7 @@ export default function SearchIRNForm() {
             <div><div className="brand-name">Goods and Services Tax</div><div className="brand-subtitle">Government of India, States and Union Territories</div></div>
           </div>
           <div className="utility-actions">
-            <span>Skip to Main Content</span><span>|</span><span>A+</span><span>A</span><span>A-</span><span>|</span><span className="contrast">◐</span>
+            <ThemeToggle />
             <button className="register" onClick={() => setLocation("/services/quicklinks/registration")}><UserRound size={14}/> Register</button>
             <button className="login" onClick={() => setLocation("/services/quicklinks/registration")}><LockKeyhole size={13}/> Login</button>
           </div>

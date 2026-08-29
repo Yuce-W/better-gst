@@ -11,6 +11,7 @@ import {
   CalendarDays,
   ChevronLeft,
   ChevronRight,
+  ChevronDown,
   CircleHelp,
   ExternalLink,
   FileCheck2,
@@ -32,6 +33,8 @@ import {
 } from "lucide-react";
 import { Link } from "wouter";
 import { useTheme } from "../contexts/ThemeContext";
+import GstChatbot from "../components/GstChatbot";
+import PortalNav from "../components/PortalNav";
 
 const heroImages = [
   "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=500&q=80",
@@ -93,20 +96,12 @@ export default function Home() {
             <div className="civic-mark"><img src="/logo.png" alt="Emblem" /></div>
             <div><div className="brand-name">Goods and Services Tax</div><div className="brand-subtitle">Government of India, States and Union Territories</div></div>
           </div>
-          <div className="utility-actions"><span>Skip to Main Content</span><span>|</span><span>A+</span><span>A</span><span>A-</span><span>|</span><button className="contrast" type="button" onClick={toggleTheme} aria-label={`Turn ${theme === "dark" ? "light" : "dark"} mode on`} aria-pressed={theme === "dark"}>◐</button><button className="register" onClick={() => setLocation("/services/quicklinks/registration")}><UserRound size={14} /> Register</button><button className="login" onClick={() => setLocation("/services/quicklinks/registration")}><LockKeyhole size={13} /> Login</button></div>
+            <div className="utility-actions"><a className="skip-main-link" href="#main-content">Skip to Main Content</a><span>|</span><button className="contrast" type="button" onClick={toggleTheme} aria-label={`Turn ${theme === "dark" ? "light" : "dark"} mode on`} aria-pressed={theme === "dark"}>◐</button><button className="register" onClick={() => setLocation("/services/quicklinks/registration")}><UserRound size={14} /> Register</button><button className="login" onClick={() => setLocation("/services/quicklinks/registration")}><LockKeyhole size={13} /> Login</button></div>
         </div>
-        <nav className="main-nav">
-          <Link href="/" className="home-tab active"><Globe2 size={15} /> Home</Link>
-          <Link href="/services/quicklinks/services" className="nav-item">Services</Link><Link href="/services/gstlaw/gstlawlist" className="nav-item">GST Law</Link><Link href="/services/downloads" className="nav-item">Downloads</Link><Link href="/services/searchIRN" className="nav-item">Search Taxpayer</Link>
-          <Link href="/services/HelpandTaxpayer/HelpandTaxpayerfacilities" className="nav-item">▧&nbsp; Help and Taxpayer Facilities</Link><Link href="/services/searchIRN" className="nav-item">e-Invoice</Link><Link href="/services/advisory/advisoryandreleases" className="nav-item">News and Updates</Link>
-          <label className="nav-search">
-            <input type="search" placeholder="Search..." aria-label="Search" />
-            <Search size={16} aria-hidden="true" />
-          </label>
-        </nav>
+        <PortalNav />
       </header>
 
-      <main className="page-shell">
+        <main id="main-content" className="page-shell">
         <div className="land-alerts">
           <Bell size={14} style={{ color: "#d84b08", flex: "none" }} />
           <div className="marquee-container">
@@ -234,6 +229,7 @@ export default function Home() {
 
 
       <footer className="site-footer"><div className="footer-grid">{[['About GST', 'GST Council Structure', 'GST History'], ['Website Policies', 'Website Policy', 'Terms and Conditions', 'Hyperlink Policy', 'Disclaimer'], ['Related Sites', 'Central Board of Indirect Taxes and Customs', 'State Tax Websites', 'National Portal'], ['Help and Taxpayer Facilities', 'System Requirements', 'GST Knowledge Portal', 'GST Media', 'Site Map', 'Grievance Nodal Officers', 'Free Accounting and Billing Services', 'GST Suvidha Providers'], ['Contact Us', 'Help Desk Number:', '1800-103-4786', 'Log/Track Your Issues', 'Grievance Redressal Portal for GST'], ['Stay Connected', 'social']].map(([heading, ...items]) => <div className="footer-col" key={heading}><h3>{heading}</h3>{items.map((item) => item === 'social' ? <div className="socials" key={item}><X size={17} /><Youtube size={17} /><Linkedin size={17} /><Instagram size={17} /></div> : <span key={item} onClick={() => setLocation(item.includes("Policy") ? "/policies/website" : item.includes("Disclaimer") ? "/policies/disclaimer" : "/services/quicklinks/services")} style={{ cursor: "pointer" }}>{item}</span>)}</div>)}</div><div className="footer-bar"><span>© 2026 Goods and Services Tax Network. All Rights Reserved.</span><span>Site Last Updated on Aug 11, 2026</span></div></footer><button className="back-top" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>↑</button>
+      <GstChatbot />
     </div>
   );
 }

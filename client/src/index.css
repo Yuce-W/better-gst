@@ -412,6 +412,113 @@
   color: #d5e0ed;
 }
 
+/* Page forms use inline light-theme colors; normalize them when dark mode is active. */
+.dark .gst-app [style*="color"] {
+  color: #e8eef7 !important;
+}
+
+.dark .gst-app [style*="background"] {
+  background-color: #1c2b3a !important;
+  color: #e8eef7 !important;
+}
+
+.dark .gst-app [style*="border"] {
+  border-color: #4a627b !important;
+}
+
+.dark .gst-app input,
+.dark .gst-app select,
+.dark .gst-app textarea {
+  background-color: #243548 !important;
+  border-color: #58718b !important;
+  color: #f1f5fb !important;
+}
+
+.dark .gst-app input::placeholder,
+.dark .gst-app textarea::placeholder {
+  color: #b6c5d5 !important;
+}
+
+.dark .gst-app option {
+  background: #243548;
+  color: #f1f5fb;
+}
+
+.dark .gst-app a {
+  color: #9ed0ff;
+}
+
+.dark .portal-shell,
+.dark .payments-shell,
+.dark .registration-shell {
+  color: #e8eef7;
+}
+
+.dark .portal-shell p,
+.dark .payments-shell p,
+.dark .registration-shell p,
+.dark .portal-shell label,
+.dark .payments-shell label,
+.dark .registration-shell label,
+.dark .portal-shell li,
+.dark .payments-shell li,
+.dark .registration-shell li,
+.dark .portal-shell td,
+.dark .payments-shell td,
+.dark .registration-shell td,
+.dark .portal-shell th,
+.dark .payments-shell th,
+.dark .registration-shell th {
+  color: #e8eef7 !important;
+}
+
+.dark .portal-shell table,
+.dark .payments-shell table,
+.dark .registration-shell table,
+.dark .portal-shell tr,
+.dark .payments-shell tr,
+.dark .registration-shell tr {
+  background: #182431 !important;
+  border-color: #405a73 !important;
+}
+
+.dark .portal-shell th,
+.dark .payments-shell th,
+.dark .registration-shell th {
+  background: #294158 !important;
+  color: #f5f8fc !important;
+}
+
+.dark .portal-shell td,
+.dark .payments-shell td,
+.dark .registration-shell td {
+  background: #182431 !important;
+  border-color: #405a73 !important;
+}
+
+.dark .portal-shell input,
+.dark .portal-shell select,
+.dark .portal-shell textarea,
+.dark .payments-shell input,
+.dark .payments-shell select,
+.dark .payments-shell textarea,
+.dark .registration-shell input,
+.dark .registration-shell select,
+.dark .registration-shell textarea {
+  background: #243548 !important;
+  color: #f5f8fc !important;
+  border-color: #58718b !important;
+}
+
+.dark .portal-shell input::placeholder,
+.dark .portal-shell textarea::placeholder,
+.dark .payments-shell input::placeholder,
+.dark .payments-shell textarea::placeholder,
+.dark .registration-shell input::placeholder,
+.dark .registration-shell textarea::placeholder {
+  color: #b6c5d5 !important;
+}
+
 .civic-mark img {
   width: 36px;
   height: 40px;
@@ -424,4 +531,290 @@
 
 .civic-mark > svg {
   display: none;
+}
+
+#main-content {
+  scroll-margin-top: -48px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.skip-main-link {
+  color: inherit;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.skip-main-link:hover,
+.skip-main-link:focus-visible {
+  color: #0864d8;
+  text-decoration: none;
+  outline: none;
+}
+
+.gst-chatbot {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 20;
+  font-size: 14px;
+}
+
+.gst-chat-trigger {
+  min-height: 48px;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border-radius: 24px;
+  background: #0864d8;
+  color: #fff;
+  font-weight: 800;
+  box-shadow: 0 7px 20px #163b6538;
+  transition: transform 180ms ease, background 180ms ease;
+}
+
+.gst-chat-trigger:hover {
+  background: #0755b8;
+  transform: translateY(-2px);
+}
+
+.gst-chat-window {
+  width: min(360px, calc(100vw - 32px));
+  height: min(540px, calc(100vh - 100px));
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #cbdced;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 16px 42px #17385b35;
+}
+
+.gst-chat-header {
+  padding: 14px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #0645c2;
+  color: #fff;
+}
+
+.gst-chat-title,
+.gst-chat-title > div {
+  display: flex;
+  align-items: center;
+}
+
+.gst-chat-title {
+  gap: 10px;
+}
+
+.gst-chat-title > div {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.gst-chat-title strong {
+  font-size: 14px;
+}
+
+.gst-chat-title small {
+  color: #cfe1fa;
+  font-size: 11px;
+}
+
+.gst-chat-avatar {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  color: #0645c2;
+}
+
+.gst-chat-close {
+  padding: 5px;
+  color: #fff;
+  border-radius: 4px;
+}
+
+.gst-chat-close:hover,
+.gst-chat-close:focus-visible {
+  background: #ffffff25;
+}
+
+.gst-chat-messages {
+  flex: 1;
+  padding: 16px 14px;
+  overflow-y: auto;
+  background: #f4f8fc;
+}
+
+.gst-chat-message {
+  max-width: 86%;
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  line-height: 1.45;
+}
+
+.gst-chat-message.assistant {
+  margin-right: auto;
+  border: 1px solid #dce8f5;
+  background: #fff;
+  color: #17385e;
+}
+
+.gst-chat-message.user {
+  margin-left: auto;
+  background: #0864d8;
+  color: #fff;
+}
+
+.gst-chat-action {
+  display: block;
+  margin-top: 8px;
+  padding: 6px 9px;
+  border: 1px solid #9fc3e8;
+  border-radius: 4px;
+  background: #edf6ff;
+  color: #0755b8;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.gst-chat-action:hover,
+.gst-chat-action:focus-visible {
+  background: #d9ebff;
+  outline: none;
+}
+
+.gst-chat-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 14px 12px;
+  background: #f4f8fc;
+}
+
+.gst-chat-suggestions button {
+  padding: 7px 9px;
+  border: 1px solid #b9d1ea;
+  border-radius: 5px;
+  color: #14558e;
+  background: #fff;
+  font-size: 11px;
+  text-align: left;
+}
+
+.gst-chat-suggestions button:hover {
+  border-color: #0864d8;
+  background: #eaf3ff;
+}
+
+.gst-chat-form {
+  display: flex;
+  gap: 8px;
+  padding: 12px 14px 8px;
+  border-top: 1px solid #dce8f5;
+  background: #fff;
+}
+
+.gst-chat-form input {
+  min-width: 0;
+  flex: 1;
+  padding: 9px 10px;
+  border: 1px solid #b9cce0;
+  border-radius: 5px;
+  outline: none;
+  color: #17385e;
+  font: inherit;
+}
+
+.gst-chat-form input:focus {
+  border-color: #0864d8;
+  box-shadow: 0 0 0 2px #0864d822;
+}
+
+.gst-chat-form button {
+  width: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 5px;
+  background: #0864d8;
+  color: #fff;
+}
+
+.gst-chat-form button:disabled {
+  cursor: not-allowed;
+  opacity: .45;
+}
+
+.gst-chat-disclaimer {
+  margin: 0;
+  padding: 0 14px 11px;
+  background: #fff;
+  color: #71849a;
+  font-size: 10px;
+}
+
+.dark .gst-chat-window,
+.dark .gst-chat-form,
+.dark .gst-chat-disclaimer {
+  border-color: #405a73;
+  background: #182431;
+}
+
+.dark .gst-chat-messages,
+.dark .gst-chat-suggestions {
+  background: #101923;
+}
+
+.dark .gst-chat-message.assistant,
+.dark .gst-chat-suggestions button {
+  border-color: #405a73;
+  background: #1c2b3a;
+  color: #e8eef7;
+}
+
+.dark .gst-chat-action {
+  border-color: #5b87b2;
+  background: #263f57;
+  color: #a8d4ff;
+}
+
+.dark .gst-chat-action:hover,
+.dark .gst-chat-action:focus-visible {
+  background: #315473;
+}
+
+.dark .gst-chat-suggestions button:hover {
+  background: #2a4055;
+}
+
+.dark .gst-chat-form {
+  border-color: #405a73;
+}
+
+.dark .gst-chat-form input {
+  border-color: #506c87;
+  background: #243548;
+  color: #e8eef7;
+}
+
+.dark .gst-chat-disclaimer {
+  color: #afc0d2;
+}
+
+@media (max-width: 600px) {
+  .gst-chatbot {
+    right: 16px;
+    bottom: 16px;
+  }
 }
