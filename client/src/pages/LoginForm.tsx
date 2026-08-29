@@ -57,7 +57,7 @@ export default function LoginForm() {
             </div>
 
             <div style={{ background: "var(--bg-subtle)", padding: "12px", borderRadius: "8px", border: "1px solid #dce8f5", display: "flex", alignItems: "center", gap: "12px" }}>
-              <div style={{ background: "var(--bg-card)", padding: "8px 16px", border: "1px solid #c5d0e0", borderRadius: "4px", fontSize: "20px", fontWeight: 800, letterSpacing: "6px", color: "var(--text-primary)" }}>{captchaCode}</div>
+              <div className="captcha-display" style={{ background: "var(--bg-card)", padding: "8px 16px", border: "1px solid #c5d0e0", borderRadius: "4px", fontSize: "20px", fontWeight: 800, letterSpacing: "6px", color: "var(--text-primary)" }}>{captchaCode}</div>
               <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: "4px" }}>
                 <input type="text" placeholder="Type here" style={{ width: "100%", padding: "10px", borderRadius: "6px", border: "1px solid #c5d0e0", fontSize: "14px", outline: "none" }} required />
               </div>

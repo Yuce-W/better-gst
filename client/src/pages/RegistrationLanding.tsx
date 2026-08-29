@@ -171,7 +171,7 @@ export default function RegistrationLanding() {
                     <input type="text" placeholder="e.g. 07AAACA1234A1Z5" value={trnInput} onChange={(e) => setTrnInput(e.target.value.toUpperCase())} style={{ width: "100%", padding: "12px 16px", borderRadius: "6px", border: "1px solid #c5d0e0", fontSize: "15px", outline: "none" }} required />
                   </div>
                   <div style={{ background: "var(--bg-subtle)", padding: "16px", borderRadius: "8px", border: "1px solid #dce8f5", display: "flex", alignItems: "center", gap: "16px" }}>
-                    <div style={{ background: "var(--bg-card)", padding: "10px 20px", border: "1px solid #c5d0e0", borderRadius: "4px", fontSize: "22px", fontWeight: 800, letterSpacing: "6px", color: "var(--text-primary)" }}>89214</div>
+                    <div className="captcha-display" style={{ background: "var(--bg-card)", padding: "10px 20px", border: "1px solid #c5d0e0", borderRadius: "4px", fontSize: "22px", fontWeight: 800, letterSpacing: "6px", color: "var(--text-primary)" }}>89214</div>
                     <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: "6px" }}>
                       <label style={{ fontSize: "13px", fontWeight: 600, color: "var(--text-primary)" }}>Enter Characters you see <span style={{ color: "#d93025" }}>*</span></label>
                       <input type="text" placeholder="Type here" style={{ width: "100%", padding: "10px 14px", borderRadius: "6px", border: "1px solid #c5d0e0", fontSize: "15px", outline: "none" }} required />

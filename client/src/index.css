@@ -576,6 +576,19 @@
   color: #9fb5ca !important;
 }
 
+.captcha-display {
+  background-color: #fff !important;
+  color: #123a7a !important;
+  border-color: #9bb8d3 !important;
+  box-shadow: inset 0 0 0 1px #edf5fc;
+}
+
+.dark .captcha-display {
+  background-color: #f8fbff !important;
+  color: #123a7a !important;
+  border-color: #8eb2d3 !important;
+}
+
 .smart-dashboard {
   margin-top: 24px;
   padding: 24px;

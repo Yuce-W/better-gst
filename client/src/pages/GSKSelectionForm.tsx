@@ -70,7 +70,7 @@ export default function GSKSelectionForm() {
                 </div>
 
                 <div style={{ background: "#f4f7fb", padding: "16px", borderRadius: "8px", border: "1px solid #dce8f5", display: "flex", alignItems: "center", gap: "16px", marginTop: "10px" }}>
-                  <div style={{ background: "#fff", padding: "10px 20px", border: "1px solid #aec8e4", borderRadius: "4px", fontSize: "20px", fontWeight: 800, letterSpacing: "4px", color: "#0645c2", userSelect: "none" }}>9 3 0 1 2</div>
+                  <div className="captcha-display" style={{ background: "#fff", padding: "10px 20px", border: "1px solid #aec8e4", borderRadius: "4px", fontSize: "20px", fontWeight: 800, letterSpacing: "4px", color: "#0645c2", userSelect: "none" }}>9 3 0 1 2</div>
                   <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: "6px" }}>
                     <label style={{ fontSize: "13px", fontWeight: 600, color: "#153965" }}>Type the characters you see <span style={{ color: "#d93025" }}>*</span></label>
                     <input type="text" placeholder="Type here" style={{ width: "100%", padding: "10px 14px", borderRadius: "6px", border: "1px solid #c5d0e0", fontSize: "15px", outline: "none" }} required />

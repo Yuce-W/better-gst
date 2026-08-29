@@ -67,7 +67,6 @@ export default function PortalNav() {
           </div>
         </div>
       ))}
-      <Link href="/services/searchIRN" className="nav-item">Search Taxpayer</Link>
       <Link href="/services/searchIRN" className="nav-item">e-Invoice</Link>
       <label className="nav-search">
         <input type="search" placeholder="Search the portal" aria-label="Search the portal" onKeyDown={(event) => { if (event.key === "Enter") setLocation(`/services/searchIRN?query=${encodeURIComponent(event.currentTarget.value)}`); }} />
